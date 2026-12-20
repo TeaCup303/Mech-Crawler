@@ -1,0 +1,78 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "grv:rc_chibi_hexapod",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/rc_chibi_hexapod"
+      },
+      "geometry": {
+        "default": "geometry.grv.rc_chibi_hexapod"
+      },
+      "animations": {
+        "orient": "animation.grv.rc_chibi_hexapod.orient"
+      },
+      "scripts": {
+        "scale": "q.has_property('grv:scale') ? q.property('grv:scale') : 0.22",
+        "initialize": [
+          "v.pitch = 0; v.roll = 0;",
+          "v.body_y = 0; v.body_p = 0; v.body_w = 0; v.body_r = 0;",
+          "v.fr_yw = -42; v.fr_a = 22; v.fr_b = -104;",
+          "v.fl_yw = 42; v.fl_a = -22; v.fl_b = 104;",
+          "v.mr_yw = -7; v.mr_a = 24; v.mr_b = -106;",
+          "v.ml_yw = 7; v.ml_a = -24; v.ml_b = 106;",
+          "v.br_yw = 34; v.br_a = 22; v.br_b = -104;",
+          "v.bl_yw = -34; v.bl_a = -22; v.bl_b = 104;"
+        ],
+        "pre_animation": [
+          "t.dt = math.clamp(q.delta_time, 0.001, 0.1);",
+          "t.k = 1 - math.exp(-t.dt * 20);",
+          "t.kl = 1 - math.exp(-t.dt * 34);",
+          "t.tp = q.has_property('grv:pitch') ? q.property('grv:pitch') : 0;",
+          "t.tr = q.has_property('grv:roll') ? q.property('grv:roll') : 0;",
+          "v.pitch = v.pitch + math.min_angle(t.tp - v.pitch) * t.k;",
+          "v.roll = v.roll + math.min_angle(t.tr - v.roll) * t.k;",
+          "t.by = q.has_property('grv:body_y') ? q.property('grv:body_y') : 0;",
+          "t.bp = q.has_property('grv:body_p') ? q.property('grv:body_p') : 0;",
+          "t.bw = q.has_property('grv:body_w') ? q.property('grv:body_w') : 0;",
+          "t.br = q.has_property('grv:body_r') ? q.property('grv:body_r') : 0;",
+          "v.body_y = v.body_y + (t.by - v.body_y) * t.k;",
+          "v.body_p = v.body_p + math.min_angle(t.bp - v.body_p) * t.k;",
+          "v.body_w = v.body_w + math.min_angle(t.bw - v.body_w) * t.k;",
+          "v.body_r = v.body_r + math.min_angle(t.br - v.body_r) * t.k;",
+          "t.v = q.has_property('grv:fr_yw') ? q.property('grv:fr_yw') : -42; v.fr_yw = v.fr_yw + math.min_angle(t.v - v.fr_yw) * t.kl;",
+          "t.v = q.has_property('grv:fr_a') ? q.property('grv:fr_a') : 22; v.fr_a = v.fr_a + math.min_angle(t.v - v.fr_a) * t.kl;",
+          "t.v = q.has_property('grv:fr_b') ? q.property('grv:fr_b') : -104; v.fr_b = v.fr_b + math.min_angle(t.v - v.fr_b) * t.kl;",
+          "t.v = q.has_property('grv:fl_yw') ? q.property('grv:fl_yw') : 42; v.fl_yw = v.fl_yw + math.min_angle(t.v - v.fl_yw) * t.kl;",
+          "t.v = q.has_property('grv:fl_a') ? q.property('grv:fl_a') : -22; v.fl_a = v.fl_a + math.min_angle(t.v - v.fl_a) * t.kl;",
+          "t.v = q.has_property('grv:fl_b') ? q.property('grv:fl_b') : 104; v.fl_b = v.fl_b + math.min_angle(t.v - v.fl_b) * t.kl;",
+          "t.v = q.has_property('grv:mr_yw') ? q.property('grv:mr_yw') : -7; v.mr_yw = v.mr_yw + math.min_angle(t.v - v.mr_yw) * t.kl;",
+          "t.v = q.has_property('grv:mr_a') ? q.property('grv:mr_a') : 24; v.mr_a = v.mr_a + math.min_angle(t.v - v.mr_a) * t.kl;",
+          "t.v = q.has_property('grv:mr_b') ? q.property('grv:mr_b') : -106; v.mr_b = v.mr_b + math.min_angle(t.v - v.mr_b) * t.kl;",
+          "t.v = q.has_property('grv:ml_yw') ? q.property('grv:ml_yw') : 7; v.ml_yw = v.ml_yw + math.min_angle(t.v - v.ml_yw) * t.kl;",
+          "t.v = q.has_property('grv:ml_a') ? q.property('grv:ml_a') : -24; v.ml_a = v.ml_a + math.min_angle(t.v - v.ml_a) * t.kl;",
+          "t.v = q.has_property('grv:ml_b') ? q.property('grv:ml_b') : 106; v.ml_b = v.ml_b + math.min_angle(t.v - v.ml_b) * t.kl;",
+          "t.v = q.has_property('grv:br_yw') ? q.property('grv:br_yw') : 34; v.br_yw = v.br_yw + math.min_angle(t.v - v.br_yw) * t.kl;",
+          "t.v = q.has_property('grv:br_a') ? q.property('grv:br_a') : 22; v.br_a = v.br_a + math.min_angle(t.v - v.br_a) * t.kl;",
+          "t.v = q.has_property('grv:br_b') ? q.property('grv:br_b') : -104; v.br_b = v.br_b + math.min_angle(t.v - v.br_b) * t.kl;",
+          "t.v = q.has_property('grv:bl_yw') ? q.property('grv:bl_yw') : -34; v.bl_yw = v.bl_yw + math.min_angle(t.v - v.bl_yw) * t.kl;",
+          "t.v = q.has_property('grv:bl_a') ? q.property('grv:bl_a') : -22; v.bl_a = v.bl_a + math.min_angle(t.v - v.bl_a) * t.kl;",
+          "t.v = q.has_property('grv:bl_b') ? q.property('grv:bl_b') : 104; v.bl_b = v.bl_b + math.min_angle(t.v - v.bl_b) * t.kl;"
+        ],
+        "animate": [
+          "orient"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#ff9f1c",
+        "overlay_color": "#00f0ff"
+      }
+    }
+  }
+}

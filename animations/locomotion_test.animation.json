@@ -1,0 +1,77 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.grv.locomotion_test.orient": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": ["v.pitch", 0, "v.roll"]
+        },
+        "chassis": {
+          "position": [0, "v.body_y", 0],
+          "rotation": ["v.body_p", "v.body_w", "v.body_r"]
+        },
+        "tail_base": {
+          "rotation": ["math.sin(q.life_time * 95) * 3.5 - v.body_p * 0.45", "-v.body_w * 0.65", 0]
+        },
+        "tail_tip": {
+          "rotation": ["math.sin(q.life_time * 95 - 45) * 4.5", "-v.body_w * 0.5", 0]
+        },
+        "fr_hip": {
+          "rotation": [0, "v.fr_yw", 0]
+        },
+        "fr_femur": {
+          "rotation": [0, 0, "v.fr_a"]
+        },
+        "fr_tibia": {
+          "rotation": [0, 0, "v.fr_b"]
+        },
+        "fl_hip": {
+          "rotation": [0, "v.fl_yw", 0]
+        },
+        "fl_femur": {
+          "rotation": [0, 0, "v.fl_a"]
+        },
+        "fl_tibia": {
+          "rotation": [0, 0, "v.fl_b"]
+        },
+        "mr_hip": {
+          "rotation": [0, "v.mr_yw", 0]
+        },
+        "mr_femur": {
+          "rotation": [0, 0, "v.mr_a"]
+        },
+        "mr_tibia": {
+          "rotation": [0, 0, "v.mr_b"]
+        },
+        "ml_hip": {
+          "rotation": [0, "v.ml_yw", 0]
+        },
+        "ml_femur": {
+          "rotation": [0, 0, "v.ml_a"]
+        },
+        "ml_tibia": {
+          "rotation": [0, 0, "v.ml_b"]
+        },
+        "br_hip": {
+          "rotation": [0, "v.br_yw", 0]
+        },
+        "br_femur": {
+          "rotation": [0, 0, "v.br_a"]
+        },
+        "br_tibia": {
+          "rotation": [0, 0, "v.br_b"]
+        },
+        "bl_hip": {
+          "rotation": [0, "v.bl_yw", 0]
+        },
+        "bl_femur": {
+          "rotation": [0, 0, "v.bl_a"]
+        },
+        "bl_tibia": {
+          "rotation": [0, 0, "v.bl_b"]
+        }
+      }
+    }
+  }
+}

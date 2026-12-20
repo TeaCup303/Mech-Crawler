@@ -1,0 +1,21 @@
+{
+	"format_version": 2,
+	"header": {
+		"name": "Mech Crawler RP",
+		"description": "Mech Crawler Resource Pack (grv:locomotion_test)",
+		"uuid": "8d5f0c32-4b9a-4e23-8f7c-2a3b4c5d6e01",
+		"version": [1, 0, 0],
+		"min_engine_version": [1, 26, 0]
+	},
+	"metadata": {
+		"authors": ["Ijatlovesmango"]
+	},
+	"modules": [
+		{
+			"description": "Prototype Resources",
+			"type": "resources",
+			"uuid": "8d5f0c32-4b9a-4e23-8f7c-2a3b4c5d6e02",
+			"version": [1, 0, 0]
+		}
+	]
+}

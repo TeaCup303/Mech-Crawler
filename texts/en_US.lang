@@ -1,0 +1,4 @@
+entity.grv:locomotion_test.name=Mech Crawler Prototype
+item.spawn_egg.entity.grv:locomotion_test.name=Spawn Mech Crawler Prototype
+entity.grv:rc_chibi_hexapod.name=RC Chibi Hexapod
+item.spawn_egg.entity.grv:rc_chibi_hexapod.name=Spawn RC Chibi Hexapod
