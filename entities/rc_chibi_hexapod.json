@@ -1,0 +1,201 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "grv:rc_chibi_hexapod",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "grv:scale": {
+          "client_sync": true,
+          "type": "float",
+          "default": 0.22,
+          "range": [0.05, 10.0]
+        },
+        "grv:pitch": {
+          "client_sync": true,
+          "type": "float",
+          "default": 0.0,
+          "range": [-180.0, 180.0]
+        },
+        "grv:roll": {
+          "client_sync": true,
+          "type": "float",
+          "default": 0.0,
+          "range": [-180.0, 180.0]
+        },
+        "grv:body_y": {
+          "client_sync": true,
+          "type": "float",
+          "default": 0.0,
+          "range": [-24.0, 24.0]
+        },
+        "grv:body_p": {
+          "client_sync": true,
+          "type": "float",
+          "default": 0.0,
+          "range": [-45.0, 45.0]
+        },
+        "grv:body_w": {
+          "client_sync": true,
+          "type": "float",
+          "default": 0.0,
+          "range": [-45.0, 45.0]
+        },
+        "grv:body_r": {
+          "client_sync": true,
+          "type": "float",
+          "default": 0.0,
+          "range": [-45.0, 45.0]
+        },
+        "grv:fr_yw": {
+          "client_sync": true,
+          "type": "float",
+          "default": -42.0,
+          "range": [-180.0, 180.0]
+        },
+        "grv:fr_a": {
+          "client_sync": true,
+          "type": "float",
+          "default": 22.0,
+          "range": [-180.0, 180.0]
+        },
+        "grv:fr_b": {
+          "client_sync": true,
+          "type": "float",
+          "default": -104.0,
+          "range": [-180.0, 180.0]
+        },
+        "grv:fl_yw": {
+          "client_sync": true,
+          "type": "float",
+          "default": 42.0,
+          "range": [-180.0, 180.0]
+        },
+        "grv:fl_a": {
+          "client_sync": true,
+          "type": "float",
+          "default": -22.0,
+          "range": [-180.0, 180.0]
+        },
+        "grv:fl_b": {
+          "client_sync": true,
+          "type": "float",
+          "default": 104.0,
+          "range": [-180.0, 180.0]
+        },
+        "grv:mr_yw": {
+          "client_sync": true,
+          "type": "float",
+          "default": -7.0,
+          "range": [-180.0, 180.0]
+        },
+        "grv:mr_a": {
+          "client_sync": true,
+          "type": "float",
+          "default": 24.0,
+          "range": [-180.0, 180.0]
+        },
+        "grv:mr_b": {
+          "client_sync": true,
+          "type": "float",
+          "default": -106.0,
+          "range": [-180.0, 180.0]
+        },
+        "grv:ml_yw": {
+          "client_sync": true,
+          "type": "float",
+          "default": 7.0,
+          "range": [-180.0, 180.0]
+        },
+        "grv:ml_a": {
+          "client_sync": true,
+          "type": "float",
+          "default": -24.0,
+          "range": [-180.0, 180.0]
+        },
+        "grv:ml_b": {
+          "client_sync": true,
+          "type": "float",
+          "default": 106.0,
+          "range": [-180.0, 180.0]
+        },
+        "grv:br_yw": {
+          "client_sync": true,
+          "type": "float",
+          "default": 34.0,
+          "range": [-180.0, 180.0]
+        },
+        "grv:br_a": {
+          "client_sync": true,
+          "type": "float",
+          "default": 22.0,
+          "range": [-180.0, 180.0]
+        },
+        "grv:br_b": {
+          "client_sync": true,
+          "type": "float",
+          "default": -104.0,
+          "range": [-180.0, 180.0]
+        },
+        "grv:bl_yw": {
+          "client_sync": true,
+          "type": "float",
+          "default": -34.0,
+          "range": [-180.0, 180.0]
+        },
+        "grv:bl_a": {
+          "client_sync": true,
+          "type": "float",
+          "default": -22.0,
+          "range": [-180.0, 180.0]
+        },
+        "grv:bl_b": {
+          "client_sync": true,
+          "type": "float",
+          "default": 104.0,
+          "range": [-180.0, 180.0]
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "grv_test",
+          "rc_chibi_hexapod",
+          "mob"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.32,
+        "height": 0.32
+      },
+      "minecraft:custom_hit_test": {
+        "hitboxes": [
+          {
+            "width": 1.35,
+            "height": 1.15,
+            "pivot": [0, 0.55, 0]
+          }
+        ]
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": true
+      },
+      "minecraft:health": {
+        "value": 100,
+        "max": 100
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "interact_text": "Remote Control",
+            "swing": true
+          }
+        ]
+      }
+    }
+  }
+}
