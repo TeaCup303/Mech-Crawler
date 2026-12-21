@@ -1,0 +1,29 @@
+pipeline:
+  id: pipeline_TeaCup303_Mech_Crawler_build_d2ba
+  name: pipeline_TeaCup303_Mech_Crawler_build_d2ba
+  stages:
+    - name: Validate
+      id: validate
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      steps:
+        - name: Validate JSON
+          id: validate_json
+          run:
+            shell: bash
+            script: |-
+              echo "Validating Minecraft Bedrock manifest..."
+              python3 -c "import json; json.load(open('manifest.json'))"
+              echo "manifest.json is valid JSON"
+              find . -name "*.json" -type f | while read f; do
+                python3 -c "import json; json.load(open('$f'))" && echo "OK: $f" || exit 1
+              done
+              echo "All JSON files validated successfully"
+  tags:
+    onboarding: "true"
